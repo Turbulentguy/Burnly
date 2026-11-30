@@ -1,11 +1,12 @@
 import express from "express";
 import { query } from "../lib/db.js";
+import authRouter from "./auth.routes.js";
 
 const router = express.Router();
 
 router.get("/health", async (req, res) => {
     try {
-        const result = await query("SELECT NOW();")
+        const result = await query("SELECT NOW();");
 
         res.status(200).json({
             "status": "ok",
@@ -21,5 +22,7 @@ router.get("/health", async (req, res) => {
         });
     }
 });
+
+router.use(authRouter);
 
 export default router;
