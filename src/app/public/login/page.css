@@ -152,6 +152,11 @@
     }
 }
 
+.email-login-container {
+    display: flex;
+    flex-direction: column;
+}
+
 .login-with-email-email-title,
 .login-with-email-password-title {
     font-family: 'Kanit', sans-serif;
@@ -346,4 +351,28 @@
     border: none;
 
     cursor: pointer;
+}
+
+.login-error-message {
+    display: flex;
+    align-items: center;
+
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(11px, 2vw, 13px);
+
+    gap: 5px;
+
+    color: #9A3412;
+    background-color: #FBE6DC;
+
+    margin-top: 5px;
+    padding: 10px;
+
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.login-with-email-login-button.rate-limited {
+    color: #5E7067;
+    background-color: #ECEFEC;
 }

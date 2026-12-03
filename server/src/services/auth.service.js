@@ -6,13 +6,17 @@ async function loginUser(data) {
     const user = await findUserByEmail(data.email);
 
     if (!user) {
-        throw new Error("Invalid email or password");
+        const error = new Error("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+        error.statusCode = 401;
+        throw error;
     }
 
     const isMatch = await comparePassword(data.password, user.password_hash);
 
     if (!isMatch) {
-        throw new Error("Invalid email or password");
+        const error = new Error("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+        error.statusCode = 401;
+        throw error;
     }
 
     const token = signToken({
