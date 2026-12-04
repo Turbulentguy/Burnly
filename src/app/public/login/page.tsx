@@ -1,9 +1,11 @@
 import { useState } from "react";
 import "./page.css";
 import { LoginForm } from "../../../components/auth/LoginForm.tsx";
+import { useNavigate } from "react-router";
 
 function Login() {
     const [isLoginGoogle, setIsLoginGoogle] = useState(false);
+    const navigate = useNavigate();
 
     return (
         <div className="login-background">
@@ -34,7 +36,10 @@ function Login() {
                     <LoginForm />
                     <p className="login-page-register-title">
                         ยังไม่มีบัญชี?
-                        <button type="button" className="login-page-register-button">
+                        <button 
+                            type="button" 
+                            className="login-page-register-button"
+                            onClick={() => navigate("/register")}>
                             สมัครสมาชิก
                         </button>
                     </p>
