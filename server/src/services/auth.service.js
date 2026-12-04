@@ -1,0 +1,34 @@
+import { findUserByEmail } from "../repositories/user.repository.js";
+import { comparePassword } from "../lib/password.js";
+import { signToken } from "../lib/jwt.js";
+
+async function loginUser(data) {
+    const user = await findUserByEmail(data.email);
+
+    if (!user) {
+        const error = new Error("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+        error.statusCode = 401;
+        throw error;
+    }
+
+    const isMatch = await comparePassword(data.password, user.password_hash);
+
+    if (!isMatch) {
+        const error = new Error("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+        error.statusCode = 401;
+        throw error;
+    }
+
+    const token = signToken({
+        userId: user.id
+    });
+
+    const { password_hash, ...userData } = user;
+
+    return {
+        "data": userData,
+        "token": token
+    };
+}
+
+export { loginUser };
