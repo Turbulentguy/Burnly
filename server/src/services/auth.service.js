@@ -1,5 +1,5 @@
-import { findUserByEmail } from "../repositories/user.repository.js";
-import { comparePassword } from "../lib/password.js";
+import { findUserByEmail, createUser } from "../repositories/user.repository.js";
+import { comparePassword, hashPassword } from "../lib/password.js";
 import { signToken } from "../lib/jwt.js";
 
 async function loginUser(data) {
@@ -31,4 +31,26 @@ async function loginUser(data) {
     };
 }
 
-export { loginUser };
+async function registerUser(data) {
+    const user = await findUserByEmail(data.email);
+
+    if (user) {
+        const error = new Error("อีเมลนี้ถูกใช้งานแล้ว");
+        error.statusCode = 409;
+        throw error;
+    }
+
+    const password_hash = await hashPassword(data.password);
+
+    const newUser = await createUser({ 
+        name: data.name, 
+        email: data.email, 
+        passwordHash: password_hash
+    });
+
+    return {
+        data: newUser
+    };
+}
+
+export { loginUser, registerUser };

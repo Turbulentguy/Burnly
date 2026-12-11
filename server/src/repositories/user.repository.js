@@ -2,12 +2,12 @@ import { query } from "../lib/db.js";
 
 async function createUser(data) {
     const statement = `
-        INSERT INTO users (email, name, image, password_hash) 
-        VALUES ($1, $2, $3, $4)
-        RETURNING *;
+        INSERT INTO users (email, name, password_hash) 
+        VALUES ($1, $2, $3)
+        RETURNING id, email, name, created_at, updated_at;
     `;
 
-    const values = [data.email, data.name, data.image, data.passwordHash];
+    const values = [data.email, data.name, data.passwordHash];
 
     const response =  await query(statement, values);
 
