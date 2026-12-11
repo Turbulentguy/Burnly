@@ -1,0 +1,361 @@
+@import url('https://fonts.googleapis.com/css?family=Kanit');
+
+.register-background {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+
+    background-color: #F5F8F6;
+}
+
+.register-container {
+    display: flex;
+
+    width: 100%;
+    max-width: 400px;
+    min-height: 600px;
+
+    border: 1px solid #B9C9C1;
+    border-radius: 15px;
+
+    background-color: white;
+
+    box-sizing: border-box;
+}
+
+.register-contents {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    padding: 0px 20px 0px 20px;
+
+    box-sizing: border-box;
+}
+
+.register-title {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 700;
+
+    margin-bottom: 0px;
+}
+
+.register-subtitle {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(10px, 2vw, 12px);
+
+    color: grey;
+}
+
+.register-with-google-button,
+.register-with-email-display-name-input,
+.register-with-email-email-input,
+.register-with-email-password-input,
+.register-with-email-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(14px, 2vw, 16px);
+
+    border: 2px solid #B9C9C1;
+    border-radius: 8px; 
+
+    background-color: white;
+
+    margin-top: 0px;
+    padding: 7px 0px 7px 0px;
+
+    box-sizing: border-box;
+}
+
+.register-with-email-display-name-input:disabled,
+.register-with-email-email-input:disabled,
+.register-with-email-password-input:disabled {
+    background-color: #ECEFEC;
+    border: 2px solid #DCE6E1;
+    cursor: not-allowed;
+}
+
+.register-with-email-display-name-input:disabled:-webkit-autofill,
+.register-with-email-email-input:disabled:-webkit-autofill,
+.register-with-email-password-input:disabled:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #ECEFEC inset;
+    -webkit-text-fill-color: #000000;
+    cursor: not-allowed;
+}
+
+.register-with-email-button.loading {
+    color: #0B5C56;
+    background-color: #CFE5DF;
+}
+
+.register-with-email-spinner,
+.register-with-google-spinner {
+    display: inline-block;
+
+    width: 16px;
+    height: 16px;
+
+    border: 3px solid #B9C9C1;
+    border-top: 3px solid #0F766E;
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    } to {
+        transform: rotate(360deg);
+    }
+}
+
+.register-with-email-display-name-input.input-error,
+.register-with-email-email-input.input-error,
+.register-with-email-password-input.input-error {
+    border: 2px solid #C2410C;
+}
+
+.register-with-google-button,
+.register-with-email-button {
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.register-option-title  {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(14px, 2vw, 16px);
+    font-weight: 500;
+
+    color: grey;
+
+    margin-bottom: 0px;
+}
+
+.register-option-title::before,
+.register-option-title::after {
+    content: "";
+
+    flex: 1;
+    height: 1px;
+
+    background-color: #DCE6E1;
+}
+
+.email-register-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.register-with-email-display-name-title {
+    margin-top: 0px;
+}
+
+.register-with-email-display-name-title,
+.register-with-email-email-title,
+.register-with-email-password-title {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(12px, 2vw, 14px);
+    font-weight: 700;
+
+    margin: 0px 0px 5px 0px;
+}
+
+.register-with-email-password-container {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+}
+
+.register-with-email-display-name-input,
+.register-with-email-email-input,
+.register-with-email-password-input {
+    padding: 7px;
+
+    outline: none;
+    box-sizing: border-box;
+}
+
+.register-with-email-password-input {
+    width: 100%;
+}
+
+.register-with-email-email-title,
+.register-with-email-password-title {
+    margin-top: 15px;
+}
+
+.register-password-strength-bar-description-container {
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 10px;
+}
+
+.register-password-strength-bar-container {
+    display: flex;
+    flex-direction: row;
+    
+    gap: 5px;
+}
+
+.register-password-strength-bar {
+    width: 50px;
+    height: 6px;
+
+    background-color: #DCE6E1;
+
+    border: 2px solid #B9C9C1;
+    border-radius: 3px;
+}
+
+.register-password-strength-description {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(10px, 2vw, 12px);
+    font-weight: 700;
+}
+
+.register-password-strength-description.weak {
+    color: #9A3412;
+}
+
+.register-password-strength-description.mid {
+    color: #7A4F0A;
+}
+
+.register-password-strength-description.strong {
+    color: #14573F;
+}
+
+.register-password-strength-bar.weak {
+    background-color: #C2410C;
+}
+
+.register-password-strength-bar.mid {
+    background-color: #B7791F;
+}
+
+.register-password-strength-bar.strong {
+    background-color: #14573F;
+}
+
+.register-with-email-agreement {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 5px;
+
+    margin-top: 10px;
+}
+
+.register-with-email-agreement.agreement-error {
+    border: 2px solid #C2410C;
+    border-radius: 8px;
+
+    padding: 10px;
+}
+
+.register-with-email-agreement span {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(10px, 2vw, 12px);
+}
+
+.register-with-email-button {
+    color: white;
+    background-color: #0F766E;
+
+    margin-top: 10px;
+}
+
+.register-page-login-title {
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: center;
+
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(10px, 2vw, 12px);
+    font-weight: 700;
+}
+
+.register-page-login-button {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(10px, 2vw, 12px);
+    font-weight: 700;
+
+    color: #0F766E;
+    background-color: white;
+
+    border: none;
+
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.register-with-email-icon {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+
+    background-color: white;
+
+    border: none;
+
+    cursor: pointer;
+}
+
+.register-with-email-icon:disabled {
+    background-color: #ECEFEC;
+    cursor: not-allowed;
+}
+
+.register-error-message {
+    display: flex;
+    align-items: center;
+
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(8px, 2vw, 10px);
+
+    gap: 5px;
+
+    color: #9A3412;
+}
+
+.register-error-message span {
+    font-size: clamp(10px, 2vw, 12px);
+}
+
+.register-with-email-complete-message {
+    display: block;
+    text-align: center;
+
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(10px, 2vw, 12px);
+
+    border: 1px solid #DCE6E1;
+    border-radius: 8px;
+
+    padding: 10px;
+    background-color: #E3F2EC;
+}
