@@ -77,6 +77,20 @@
     box-sizing: border-box;
 }
 
+.register-with-email-display-name-input:focus-visible,
+.register-with-email-email-input:focus-visible,
+.register-with-email-password-input:focus-visible {
+    border: 2px solid #0F766E;
+}
+
+.register-with-google-button:focus-visible,
+.register-with-email-button:focus-visible {
+    outline: 3px solid #0F766E;
+    outline-offset: 2px;
+
+    transition-duration: 80ms;
+}
+
 .register-with-email-display-name-input:disabled,
 .register-with-email-email-input:disabled,
 .register-with-email-password-input:disabled {
@@ -268,6 +282,11 @@
     margin-top: 10px;
 }
 
+.register-with-email-agreement input:focus-visible {
+    outline: 3px solid #0F766E;
+    outline-offset: 3px;
+}
+
 .register-with-email-agreement.agreement-error {
     border: 2px solid #C2410C;
     border-radius: 8px;
@@ -313,6 +332,16 @@
     text-decoration: underline;
 }
 
+.register-page-login-button:focus-visible {
+    border: 3px solid #0F766E;
+    border-radius: 4px;
+
+    outline: none;
+    outline-offset: 3px;
+
+    transition-duration: 80ms;
+}
+
 .register-with-email-icon {
     position: absolute;
     right: 10px;
@@ -321,6 +350,8 @@
     background-color: white;
 
     border: none;
+
+    outline: none;
 
     cursor: pointer;
 }
