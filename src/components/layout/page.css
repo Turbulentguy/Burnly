@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css?family=Kanit');
+
+.profile-nav-bar-container {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    height: 70px;
+
+    border-bottom: 2px solid #DCE6E1;
+
+    padding: 0 10%;
+
+    background-color: white;
+
+    box-sizing: border-box;
+}
+
+.profile-nav-bar-brand-name {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(18px, 2vw, 20px);
+    font-weight: 900;
+
+    color: #0F766E;
+}
+
+.profile-nav-bar-log-out {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(12px, 2vw, 14px);
+    font-weight: 700;
+
+    border: none;
+
+    color: #0F766E;
+    background-color: transparent; 
+
+    cursor: pointer;
+}

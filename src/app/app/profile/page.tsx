@@ -1,23 +1,12 @@
 import "../profile/page.css";
-import { useNavigate } from "react-router";
-import { ProfileForm } from "../../../components/profile/ProfileForm";
+import { ProfileForm } from "../../../components/profile/ProfileForm.tsx";
+import { NavBar } from "../../../components/layout/Navbar.tsx";
 
 function Profile() {
-    const navigate = useNavigate();
 
     return (
         <div className="profile-page-container">
-            <div className="profile-nav-bar-container">
-                <p className="profile-nav-bar-brand-name">
-                    Burnly
-                </p>
-                <button 
-                    className="profile-nav-bar-log-out"
-                    onClick={() => navigate("/login")}
-                >
-                    <u>ออกจากระบบ</u>
-                </button>
-            </div>
+            <NavBar variant="profile"/>
             <div className="profile-settings-container">
                 <div className="profile-settings-header">
                     <p className="profile-settings-header-title">
