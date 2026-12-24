@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { useLogin } from "../../hooks/useLogin.ts";
 import { login, type LoginError } from "../../app/api/auth/auth.api.ts";
+import { getProfile, type getUserProfileError } from "../../app/api/profile/route.ts";
 import "../../app/public/login/page.css";
 import { useNavigate } from "react-router-dom";
 
@@ -49,8 +50,15 @@ function LoginForm() {
 
         try {
             await login(loginEmailForm);
+            const { data } = await getProfile();
             setLoginComplete(true);
-            navigate("/profile");
+
+            if (data) {
+
+            } else {
+                navigate("/profile");
+            }
+
         } catch (error) {
             if (error instanceof Error) {
                 setLoginError(error.message);
