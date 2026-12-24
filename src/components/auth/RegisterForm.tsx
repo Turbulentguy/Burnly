@@ -4,6 +4,7 @@ import { Eye, EyeOff } from "lucide-react";
 import "../../app/public/register/page.css";
 import { register, type RegisterError } from "../../app/api/auth/auth.api.js";
 import zxcvbn from "zxcvbn";
+import { useNavigate } from "react-router-dom";
 
 function RegisterForm() {
     type RegisterErrors = {
@@ -21,6 +22,7 @@ function RegisterForm() {
     const [agreementError, setAgreementError] = useState(false);
     const passwordStrength = zxcvbn(registerEmailForm.password);
     const passwordScore = passwordStrength.score;
+    const navigate = useNavigate();
 
     function handleRegisterChange(event: React.ChangeEvent<HTMLInputElement>) {
         const { name, value } = event.target;
@@ -50,6 +52,7 @@ function RegisterForm() {
         try {
             await register(registerEmailForm);
             setRegisterComplete(true);
+            navigate("/login");
         } catch (error) {
             if (error instanceof Error) {
                 const registerAPIError = error as RegisterError;
