@@ -145,7 +145,7 @@ function RegisterForm() {
                     </div>
                     <div className={`register-password-strength-description ${
                         registerEmailForm.password.length > 0
-                            ? (passwordScore === 1 || passwordScore === 2)
+                            ? passwordScore <= 2
                                 ? "weak"
                                 : passwordScore === 3
                                     ? "mid"
@@ -155,7 +155,7 @@ function RegisterForm() {
                             : ""
                     }`}>
                         {registerEmailForm.password.length > 0
-                            ? (passwordScore === 1 || passwordScore === 2)
+                            ? passwordScore <= 2
                                 ? "อ่อน"
                                 : passwordScore === 3
                                     ? "พอใช้"
@@ -194,7 +194,7 @@ function RegisterForm() {
                     )
                 }
 
-                <button 
+                <button
                     type="submit"
                     className={`register-with-email-button 
                         ${isRegisterEmail ? 
@@ -204,7 +204,8 @@ function RegisterForm() {
                             : ""
                         }`
                     }
-                    disabled={isRegisterEmail || registerComplete}>
+                    disabled={isRegisterEmail || registerComplete}
+                >
                     {
                         isRegisterEmail ? (
                             <>
@@ -224,7 +225,7 @@ function RegisterForm() {
                 {
                     registerComplete && (
                         <p className="register-with-email-complete-message">
-                            กำลังพาไปหน้า{" "}<strong>ตั้งค่าโปรไฟล์</strong>{" "}เพื่อกรอกเพศ วันเกิด และส่วนสูง
+                            กรุณาเข้าสู่ระบบเพื่อเริ่มต้นใช้งาน Burnly
                         </p>
                     )
                 }

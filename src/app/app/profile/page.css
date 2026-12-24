@@ -1,0 +1,348 @@
+@import url('https://fonts.googleapis.com/css?family=Kanit');
+
+.profile-page-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-nav-bar-container {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    height: 70px;
+
+    border-bottom: 2px solid #DCE6E1;
+
+    padding: 0 10%;
+
+    background-color: white;
+
+    box-sizing: border-box;
+}
+
+.profile-nav-bar-brand-name {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(18px, 2vw, 20px);
+    font-weight: 900;
+
+    color: #0F766E;
+}
+
+.profile-nav-bar-log-out {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(12px, 2vw, 14px);
+    font-weight: 700;
+
+    border: none;
+
+    color: #0F766E;
+    background-color: transparent; 
+
+    cursor: pointer;
+}
+
+.profile-settings-container {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: flex-start;
+    align-items: center;
+
+    min-height: 100vh;
+    background-color: #F5F8F6;
+}
+
+.profile-settings-header {
+    width: 100%;
+    max-width: 480px;
+
+    background-color: #E3F2EC;
+
+    margin-top: 20px;
+    padding: 0 10px;
+
+    border-radius: 8px;
+
+    box-sizing: border-box;
+}
+
+.profile-settings-header-title {
+    display: flex;
+
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(10px, 2vw, 12px);
+    font-weight: 900;
+
+    gap: 10px;
+
+    color: #0F766E;
+}
+
+.profile-settings-header-title span {
+    font-weight: 100;
+
+    color: #14231C;
+}
+
+.profile-settings-form-container {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 480px;
+    min-height: unset;
+    height: auto;
+
+    background-color: white;
+
+    margin-top: 20px;
+    padding: 0 0 24px 20px;
+
+    border: 1px solid #DCE6E1;
+    border-radius: 8px;
+
+    box-sizing: border-box;
+}
+
+.profile-settings-form-title {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(22px, 2vw, 24px);
+    font-weight: 900;
+
+    margin-bottom: 10px;
+}
+
+.profile-settings-form-genders-title,
+.profile-settings-form-birth-date-title,
+.profile-settings-form-weight-title,
+.profile-settings-form-height-title,
+.profile-settings-form-activity-level-title {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(10px, 2vw, 12px);
+    font-weight: 600;
+}
+
+.profile-settings-form-genders-selection-container {
+    display: flex;
+    flex-direction: row;
+
+    width: 95%;
+
+    gap: 5px;
+}
+
+.profile-settings-form-genders-selection-male,
+.profile-settings-form-genders-selection-female {
+    flex: 1;
+
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(12px, 2vw, 14px);
+    font-weight: 500;
+
+    background-color: white;
+
+    border: 2px solid #B9C9C1;
+    border-radius: 8px;
+    
+    padding: 8px 0px;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+}
+
+.profile-settings-form-genders-selection-male:hover,
+.profile-settings-form-genders-selection-female:hover {
+    background-color: #F5F8F6;
+    border: 2px solid #7C968A;
+
+    transition: 150ms ease;
+}
+
+.profile-settings-form-genders-selection-male:focus-visible,
+.profile-settings-form-genders-selection-female:focus-visible {
+    outline: 3px solid #0F766E;
+    outline-offset: 1px;
+
+    transition: 150ms ease;
+}
+
+.profile-settings-form-genders-selection-male:active,
+.profile-settings-form-genders-selection-female:active {
+    background-color: #E3ECE7;
+    transform: scale(0.98);
+
+    transition: 80ms ease;
+}
+
+.profile-settings-form-genders-selection-male.error,
+.profile-settings-form-genders-selection-female.error,
+.profile-settings-form-birth-date-input.error,
+.profile-settings-form-weight-input.error,
+.profile-settings-form-height-input.error,
+.profile-settings-form-activity-level-selection.error {
+    border-color: #C2410C;
+}
+
+.profile-settings-form-genders-selection-male.active,
+.profile-settings-form-genders-selection-female.active {
+    color: white;
+    background-color: #0F766E;
+
+    border: 2px solid #0F766E;
+}
+
+.profile-settings-form-genders-selection-male.active:focus-visible,
+.profile-settings-form-genders-selection-female.active:focus-visible {
+    outline: 3px solid #0B5C56;
+    outline-offset: 1px;
+
+    transition: 150ms ease;
+}
+
+.profile-settings-form-genders-selection-error,
+.profile-settings-form-birth-date-error,
+.profile-settings-form-weight-error,
+.profile-settings-form-height-error,
+.profile-settings-form-activity-level-selection-error {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(8px, 2vw, 10px);
+
+    color: #C2410C;
+
+    margin: 0px;
+}
+
+.profile-settings-form-birth-date-input {
+    width: 95%;
+
+    border: 2px solid #B9C9C1;
+    border-radius: 8px;
+
+    padding: 8px 10px;
+
+    box-sizing: border-box;
+}
+
+.profile-settings-form-birth-date-description,
+.profile-settings-form-activity-level-description {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(8px, 2vw, 10px);
+
+    color: #3F5249;
+
+    margin: 0px;
+}
+
+.profile-settings-form-activity-level-description {
+    margin-bottom: 20px;
+}
+
+.profile-settings-form-weight-input,
+.profile-settings-form-height-input {
+    width: 95%;
+
+    font-family: 'Kanit', sans-serif;
+    
+    padding: 8px 10px;
+
+    border: 2px solid #B9C9C1;
+    border-radius: 8px;
+
+    outline: none;
+
+    box-sizing: border-box;
+}
+
+.profile-settings-form-activity-level-selection {
+    width: 95%;
+
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(12px, 2vw, 14px);
+
+    padding: 8px 10px;
+
+    border: 2px solid #B9C9C1;
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+}
+
+.profile-settings-form-activity-level-selection option {
+    font-family: 'Kanit', sans-serif;
+    font-size: 12px;
+
+    color: black;
+    background-color: white;
+}
+
+.profile-settings-save-profile-button,
+.profile-settings-save-profile-button.loading,
+.profile-settings-save-profile-button.complete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 95%;
+
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(12px, 2vw, 14px);
+    font-weight: 700;
+
+    padding: 8px 0px;
+
+    color: white;
+
+    border: 2px solid #0F766E;
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+}
+
+.profile-settings-save-profile-button {
+    background-color: #0F766E;
+}
+
+.profile-settings-save-profile-button.complete {
+    background-color: #14573F;
+}
+
+.profile-settings-save-profile-button.loading {
+    color: #0B5C56;
+    background-color: #CFE5DF;
+}
+
+.profile-settings-spinner {
+    display: inline-block;
+
+    width: 16px;
+    height: 16px;
+
+    border: 3px solid #B9C9C1;
+    border-top: 3px solid #0F766E;
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    } to {
+        transform: rotate(360deg);
+    }
+}

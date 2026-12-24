@@ -61,7 +61,7 @@ type RegisterErrors = {
 
 export type RegisterError = Error & {
     status: number;
-    errors?: RegisterErrors
+    errors?: RegisterErrors;
 }
 
 async function register(form: RegisterFormData): Promise<{ data: unknown }> {
